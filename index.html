@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Logros - Felicidades Ingenieros</title>
+
+  <style>
+    /* --------- ESTILOS GENERALES --------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      transition: background 0.5s, color 0.5s;
+      padding: 20px; /* Añadir padding para móviles */
+    }
+
+    :root {
+      --bg-color: #ffffff;
+      --bg-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPgogICAgICA8cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9IiNmZmZmZmYiLz4KICAgICAgPHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9IiNmNGY0ZjQiLz4KICAgIDwvcGF0dGVybj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ1cmwoI3BhdHRlcm4pIi8+Cjwvc3ZnPg=='); /* Patrón sutil de código binario en gris claro para modo claro */
+      --text-color: #000000;
+      --card-bg: #f4f4f4;
+      --neon-yellow: #ffcc00; /* Amarillo más oscuro para mejor visibilidad en modo claro */
+      --neon-cyan: #0080ff; /* Azul más oscuro para mejor visibilidad en modo claro */
+    }
+
+    body.dark {
+      --bg-color: #000000;
+      --bg-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPgogICAgICA8cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9IiMwMDAwMDAiLz4KICAgICAgPHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9IiMwMGZmMDAiLz4KICAgIDwvcGF0dGVybj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ1cmwoI3BhdHRlcm4pIi8+Cjwvc3ZnPg=='); /* Patrón de código en verde neón para modo oscuro */
+      --text-color: #ffffff;
+      --card-bg: #1a1a1a;
+      --neon-yellow: #ffff66; /* Amarillo brillante para modo oscuro */
+      --neon-cyan: #00ffff; /* Cian brillante para modo oscuro */
+    }
+
+    /* --------- TÍTULO NEÓN --------- */
+    h1 {
+      font-size: 3em;
+      margin-top: 20px;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 5px var(--neon-cyan),
+                   0 0 10px var(--neon-yellow),
+                   0 0 20px var(--neon-yellow),
+                   0 0 40px var(--neon-yellow);
+      animation: parpadeo 1s infinite alternate;
+      text-align: center;
+    }
+
+    @keyframes parpadeo {
+      from { opacity: 1; }
+      to { opacity: 0.7; }
+    }
+
+    /* --------- PANEL DE LOGROS --------- */
+    .panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1000px;
+      margin-top: 50px;
+      justify-items: center; /* Centrar los items del grid */
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      width: 100%;
+      max-width: 250px;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(255,255,0,0.6);
+    }
+
+    .emoji {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    /* --------- TÍTULO DE SECCIÓN --------- */
+    .titulo-seccion {
+      font-size: 2.5em;
+      margin-top: 60px;
+      color: var(--neon-yellow);
+      text-shadow: 0 0 5px var(--neon-yellow);
+      text-align: center;
+    }
+
+    /* --------- CARD ESPECIAL GRANDE --------- */
+    .card-grande {
+      background-color: var(--card-bg);
+      border-radius: 15px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      font-size: 1.5em;
+      font-weight: bold;
+      color: var(--neon-yellow);
+      text-shadow: 0 0 5px var(--neon-yellow);
+      width: 90%;
+      max-width: 800px;
+      margin: 20px auto; /* Centrado */
+    }
+
+    .card-grande:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 25px rgba(255,255,0,0.6);
+    }
+
+    /* --------- BOTONES FIJOS EN ESQUINA SUPERIOR --------- */
+    .botones {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1000;
+    }
+
+    button {
+      background-color: var(--neon-yellow);
+      color: black;
+      border: none;
+      padding: 12px 15px;
+      border-radius: 50%;
+      font-size: 1.2em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px var(--neon-yellow);
+    }
+
+    /* --------- MENSAJE FINAL --------- */
+    .mensaje-final {
+      margin-top: 40px;
+      font-size: 1.2em;
+      text-align: center;
+      max-width: 700px;
+      line-height: 1.5;
+      color: var(--neon-cyan); /* Color neón llamativo */
+      text-shadow: 0 0 5px var(--neon-cyan),
+                   0 0 10px var(--neon-cyan),
+                   0 0 20px var(--neon-cyan),
+                   0 0 40px var(--neon-cyan);
+    }
+
+    /* --------- CONFETI --------- */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    /* --------- RESPONSIVIDAD --------- */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2em;
+      }
+
+      .titulo-seccion {
+        font-size: 2em;
+      }
+
+      .panel {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .card-grande {
+        padding: 30px;
+        font-size: 1.2em;
+      }
+
+      .mensaje-final {
+        font-size: 1em;
+        margin-top: 20px;
+      }
+
+      .botones {
+        top: 10px;
+        right: 10px;
+      }
+
+      button {
+        width: 45px;
+        height: 45px;
+        font-size: 1em;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.5em;
+      }
+
+      .titulo-seccion {
+        font-size: 1.5em;
+      }
+
+      .panel {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .card {
+        max-width: none;
+      }
+
+      .card-grande {
+        padding: 20px;
+        font-size: 1em;
+      }
+
+      .mensaje-final {
+        font-size: 0.9em;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🎉 ¡FELICIDADES COMPAÑEROS! 🎉</h1>
+
+  <div class="panel">
+    <div class="card">
+      <div class="emoji">💻</div>
+      <h3>Superamos los Bugs</h3>
+      <p>Aprendimos a resolver problemas y mejorar cada día.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🧠</div>
+      <h3>Desarrollamos Habilidades</h3>
+      <p>Descubrimos nuevas herramientas y crecimos técnicamente.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🤝</div>
+      <h3>Trabajo en Equipo</h3>
+      <p>Juntos fuimos más fuertes y logramos grandes cosas.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💪</div>
+      <h3>Perseverancia</h3>
+      <p>Aunque hubo dificultades, nunca nos rendimos.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🚀</div>
+      <h3>Crecimiento Personal</h3>
+      <p>Nos convertimos en mejores personas y profesionales.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">❤️</div>
+      <h3>Pasión por el Software</h3>
+      <p>Seguimos nuestro sueño con dedicación y entusiasmo.</p>
+    </div>
+  </div>
+
+  <h2 class="titulo-seccion">Recomendaciones para el Futuro</h2>
+
+  <div class="panel">
+    <div class="card">
+      <div class="emoji">🤖</div>
+      <h3>Bajar el Uso Continuo de IA</h3>
+      <p>Equilibra el uso de herramientas de IA para fomentar el pensamiento crítico y el aprendizaje autónomo.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">👂</div>
+      <h3>Escuchar a los Compañeros y Trabajar en Comunión</h3>
+      <p>Fomenta la colaboración activa, escucha opiniones diversas y construye un ambiente de apoyo mutuo.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🔧</div>
+      <h3>Siempre Poner en Práctica los Conocimientos</h3>
+      <p>Aplica lo aprendido en proyectos reales para consolidar habilidades y ganar experiencia práctica.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📚</div>
+      <h3>Nunca Quedarte con lo que Está en los Módulos</h3>
+      <p>Explora más allá del contenido básico: investiga, experimenta y busca recursos adicionales para profundizar.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">⚖️</div>
+      <h3>Mantén el Equilibrio entre Trabajo y Vida Personal</h3>
+      <p>Cuida tu salud mental y física; establece límites para evitar el burnout y mantener la motivación a largo plazo.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌐</div>
+      <h3>Participa en Comunidades de Desarrollo</h3>
+      <p>Únete a foros, conferencias y grupos en línea para aprender de otros, compartir conocimientos y expandir tu red profesional.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💡</div>
+      <h3>Mantente Actualizado con Tendencias Tecnológicas</h3>
+      <p>Sigue blogs, podcasts y cursos sobre nuevas tecnologías para no quedarte atrás en un campo en constante evolución.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🗣️</div>
+      <h3>Haz Networking Activo</h3>
+      <p>Conecta con profesionales de la industria a través de LinkedIn, eventos y proyectos colaborativos para abrir puertas a oportunidades laborales.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🧩</div>
+      <h3>Practica la Resolución de Problemas Diariamente</h3>
+      <p>Dedica tiempo diario a resolver desafíos en plataformas como LeetCode o HackerRank para afilar tus habilidades algorítmicas.</p>
+    </div>
+  </div>
+
+  <div class="mensaje-final">
+    <p>
+      “Todos somos buenos en algo, todos tuvimos dificultades,  
+      pero aun así seguimos adelante y lo logramos.”  
+      <br><br>💛 ¡Felicidades Ingenieros!
+    </p>
+  </div>
+
+  <h2 class="titulo-seccion">Recuerda</h2>
+
+  <div class="card-grande">
+    <div class="emoji">🌟</div>
+    <h3>El que Persevera Alcanza</h3>
+    <p>La carrera de Ingeniería en Software puede ser desafiante, pero con perseverancia y dedicación, superarás obstáculos, evitarás perder materias y lograrás tus metas. ¡No te rindas, el éxito está al alcance de quienes siguen adelante!</p>
+  </div>
+
+  <div class="botones">
+    <button id="confettiBtn" title="Celebrar">🎊</button>
+    <button id="modoBtn" title="Cambiar Modo">🌙</button>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    /* --------- MODO OSCURO / CLARO --------- */
+    const modoBtn = document.getElementById("modoBtn");
+    if (modoBtn) {
+      modoBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        // Cambiar el icono del botón
+        if (document.body.classList.contains("dark")) {
+          modoBtn.textContent = "☀️";
+        } else {
+          modoBtn.textContent = "🌙";
+        }
+      });
+    }
+
+    /* --------- CONFETI --------- */
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let confettis = [];
+    let animating = false;
+    let animationId = null;
+    let stopTimeout = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function crearConfeti() {
+      const colores = ["#FFD700", "#FFFF66", "#FFEE88", "#FFFACD", "#FF69B4", "#00FFFF", "#FF4500"];
+      return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height, // empiezan arriba (fuera)
+        r: Math.random() * 8 + 3,
+        d: Math.random() * canvas.height,
+        color: colores[Math.floor(Math.random() * colores.length)],
+        tilt: Math.random() * 20 - 10,
+        tiltAngle: Math.random() * 0.1 + 0.05,
+        velocidadX: Math.random() * 2 - 1,
+        velocidadY: Math.random() * 3 + 2
+      };
+    }
+
+    function dibujarConfeti() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettis.forEach((c) => {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate((c.tilt * Math.PI) / 180);
+        ctx.fillStyle = c.color;
+        // Dibujar rectángulo (confeti)
+        ctx.fillRect(-c.r / 2, -c.r / 2, c.r, c.r * 0.6);
+        ctx.restore();
+      });
+    }
+
+    function moverConfeti() {
+      confettis.forEach((c) => {
+        c.tilt += c.tiltAngle * 5;
+        c.x += c.velocidadX + Math.sin(c.tilt / 10) * 1.5;
+        c.y += c.velocidadY;
+
+        // Reaparecer arriba cuando toque el fondo
+        if (c.y > canvas.height + 20) {
+          c.y = Math.random() * -canvas.height;
+          c.x = Math.random() * canvas.width;
+        }
+        // Mantener dentro horizontalmente
+        if (c.x > canvas.width + 20) c.x = -20;
+        if (c.x < -20) c.x = canvas.width + 20;
+      });
+    }
+
+    function animarConfeti() {
+      dibujarConfeti();
+      moverConfeti();
+      animationId = requestAnimationFrame(animarConfeti);
+    }
+
+    // Función para iniciar confeti; si ya está animando reinicia la lluvia
+    function iniciarConfeti(duracion = 6000, cantidad = 200) {
+      if (animating) {
+        // reiniciar: limpiar timeout y crear nuevos confettis
+        if (stopTimeout) clearTimeout(stopTimeout);
+        confettis = Array.from({ length: cantidad }, crearConfeti);
+        stopTimeout = setTimeout(detenerConfeti, duracion);
+        return;
+      }
+      confettis = Array.from({ length: cantidad }, crearConfeti);
+      animating = true;
+      animarConfeti();
+      // detener automáticamente después de 'duracion' ms para no dejar animación infinita
+      stopTimeout = setTimeout(detenerConfeti, duracion);
+    }
+
+    function detenerConfeti() {
+      if (animationId) cancelAnimationFrame(animationId);
+      animationId = null;
+      animating = false;
+      // limpiar canvas después de una pequeña transición
+      setTimeout(() => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }, 300);
+    }
+
+    const confettiBtn = document.getElementById("confettiBtn");
+    if (confettiBtn) {
+      confettiBtn.addEventListener("click", () => {
+        // Lanza confeti durante 6 segundos con 200 piezas (ajustable)
+        iniciarConfeti(6000, 200);
+      });
+    }
+
+    // Limpieza al cambiar de tamaño para evitar artefactos
+    window.addEventListener("blur", () => {
+      // si la pestaña pierde foco, opcionalmente detener animación para ahorrar recursos
+      // comentar si no se desea esta funcionalidad
+      //detenerConfeti();
+    });
+  </script>
+</body>
+</html>
